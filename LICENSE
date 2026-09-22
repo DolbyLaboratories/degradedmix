@@ -38,18 +38,27 @@ components, which are NOT distributed as part of this repository and remain
 under their own licenses:
 
 * pysndfx (https://github.com/carlthome/python-audio-effects) - MIT License.
-  Used as a Python library dependency (see pyproject.toml).
+  Used as a Python library dependency (see pyproject.toml). pysndfx is a
+  thin Python wrapper that builds a SoX command-line string and does not
+  itself link against SoX or any GPL/LGPL code.
 
 * SoX - Sound eXchange (https://sourceforge.net/projects/sox/) - licensed
   under the GNU General Public License v2 (GPLv2) and GNU Lesser General
   Public License v2.1 (LGPLv2.1). This repository does not bundle,
-  distribute, compile, or modify SoX; it is invoked at runtime as an
-  external command-line executable (via the pysndfx dependency) that users
-  must install separately (e.g. `conda install conda-forge::sox`).
+  distribute, compile, statically link, or modify SoX. SoX is invoked at
+  runtime as a separate, independently installed command-line executable
+  (spawned as its own OS process via `pysndfx`'s subprocess call, and
+  exchanging data with this code only through process arguments and audio
+  files/pipes) -- there is no static or dynamic linking between this
+  project's code and SoX, and users must install SoX separately (e.g.
+  `conda install conda-forge::sox`).
 
-Because SoX is GPL/LGPL-licensed, any executable or combined work that links
-against or bundles SoX for redistribution may become subject to the GPL's
-copyleft ("viral") terms. Users who redistribute this project together with
-a SoX installation, or who build a combined/derivative work that packages
-SoX, are responsible for reviewing and complying with SoX's GPLv2/LGPLv2.1
-license terms.
+Neither pysndfx nor SoX is linked (statically or dynamically) into this
+project's code; both are used only as separate, independently installed
+runtime dependencies (a Python package import and an external CLI process,
+respectively). Nonetheless, because SoX is GPL/LGPL-licensed, any executable
+or combined work that bundles or distributes SoX alongside this project may
+become subject to the GPL's copyleft ("viral") terms. Users who redistribute
+this project together with a SoX installation, or who build a combined/
+derivative work that packages SoX, are responsible for reviewing and
+complying with SoX's GPLv2/LGPLv2.1 license terms.

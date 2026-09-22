@@ -45,8 +45,16 @@ Note that you need to follow original VisAH work on how to apply the gain degrad
 
 The source code in this repository is licensed under the [BSD-3-Clause license](LICENSE).
 
-This project depends on [pysndfx](https://github.com/carlthome/python-audio-effects) (MIT License)
-and invokes [SoX](https://sourceforge.net/projects/sox/) (GPLv2/LGPLv2.1) as an external
-command-line executable that must be installed separately; SoX is not bundled, distributed, or
-modified by this repository. See the [LICENSE](LICENSE) file for full details, including the GPL
-copyleft implications for anyone redistributing this project alongside a SoX installation.
+This project relies on the following third-party components, which are not distributed as part of
+this repository:
+
+| Component | License | How it's used |
+| --- | --- | --- |
+| [pysndfx](https://github.com/carlthome/python-audio-effects) | MIT | Python package dependency (see `pyproject.toml`); builds SoX command-line strings. |
+| [SoX](https://sourceforge.net/projects/sox/) (`sox` executable) | GPLv2 | Invoked at runtime as a separate, independently installed command-line process. |
+| [libsox](https://sourceforge.net/projects/sox/) (SoX's library) | LGPLv2.1 | Not used or linked by this project; noted here since it ships alongside the `sox` executable. |
+
+Neither pysndfx nor SoX is statically or dynamically linked into this project's code, and SoX is
+not bundled, distributed, or modified by this repository. See the [LICENSE](LICENSE) file for full
+details, including the GPL copyleft implications for anyone redistributing this project alongside
+a SoX installation.
