@@ -1,7 +1,7 @@
 # DegradedMix
 
 This repository contains code to generate DegradedMix from [MuddyMix](https://github.com/WikiChao/VisAH) dataset.
-DegradedMix adds addittional degradations to mimic real-world audio enhancement scenarios.
+DegradedMix adds additional degradations to mimic real-world audio enhancement scenarios.
 
 ## Environment Setup
 
@@ -40,3 +40,13 @@ python generate_muddymix_eval_degraded_audio.py \
 
 Note that you could also use `AudioDegrader` as a data transformation in your own PyTorch dataset, and generate degradations on-the-fly.
 Note that you need to follow original VisAH work on how to apply the gain degradations.
+
+## License
+
+The source code in this repository is licensed under the [BSD-3-Clause license](LICENSE).
+
+This project depends on [pysndfx](https://github.com/carlthome/python-audio-effects) (MIT License)
+and invokes [SoX](https://sourceforge.net/projects/sox/) (GPLv2/LGPLv2.1) as an external
+command-line executable that must be installed separately; SoX is not bundled, distributed, or
+modified by this repository. See the [LICENSE](LICENSE) file for full details, including the GPL
+copyleft implications for anyone redistributing this project alongside a SoX installation.

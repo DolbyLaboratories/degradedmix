@@ -1,0 +1,55 @@
+BSD 3-Clause License
+
+Copyright (c) 2026, Dolby Laboratories. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of Dolby Laboratories nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------------------------------------------------------
+
+Third-Party Dependencies
+
+The BSD-3-Clause license above applies only to the source code contained in
+this repository. This project depends on the following third-party
+components, which are NOT distributed as part of this repository and remain
+under their own licenses:
+
+* pysndfx (https://github.com/carlthome/python-audio-effects) - MIT License.
+  Used as a Python library dependency (see pyproject.toml).
+
+* SoX - Sound eXchange (https://sourceforge.net/projects/sox/) - licensed
+  under the GNU General Public License v2 (GPLv2) and GNU Lesser General
+  Public License v2.1 (LGPLv2.1). This repository does not bundle,
+  distribute, compile, or modify SoX; it is invoked at runtime as an
+  external command-line executable (via the pysndfx dependency) that users
+  must install separately (e.g. `conda install conda-forge::sox`).
+
+Because SoX is GPL/LGPL-licensed, any executable or combined work that links
+against or bundles SoX for redistribution may become subject to the GPL's
+copyleft ("viral") terms. Users who redistribute this project together with
+a SoX installation, or who build a combined/derivative work that packages
+SoX, are responsible for reviewing and complying with SoX's GPLv2/LGPLv2.1
+license terms.

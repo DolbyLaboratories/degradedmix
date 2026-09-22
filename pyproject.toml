@@ -19,10 +19,12 @@ version = "0.0.1"
 authors = [{ name = "Ilpo Viertola", email = "ilpo.viertola@tuni.fi" }]
 description = "DegradedMix"
 readme = "README.md"
+license = "BSD-3-Clause"
 requires-python = ">=3.12"
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: OS Independent",
+  "License :: OSI Approved :: BSD License",
 ]
 dependencies = [
   'torch >= 2.7.1',
