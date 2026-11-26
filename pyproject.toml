@@ -33,5 +33,8 @@ dependencies = [
   'pysndfx'
 ]
 
+[project.scripts]
+generate-degradedmix = "degradedmix.generate_muddymix_eval_degraded_audio:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["degradedmix"]

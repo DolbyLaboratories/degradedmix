@@ -37,7 +37,7 @@ import torch
 import torchaudio as ta  # type: ignore[import-untyped]
 from tqdm import tqdm  # type: ignore[import-untyped]
 
-from .utils.audio_degrader import AudioDegrader
+from degradedmix.utils.audio_degrader import AudioDegrader
 
 logger = logging.getLogger(__name__)
 

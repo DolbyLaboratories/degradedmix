@@ -26,16 +26,25 @@ Download WHAM!48kHz dataset from [here](https://wham.whisper.ai/).
 To get help with the individual script arguments, run:
 
 ```bash
-python generate_muddymix_eval_degraded_audio.py --help
+python -m degradedmix.generate_muddymix_eval_degraded_audio --help
 ```
 
 To generate the DegradedMix data, run:
 
 ```bash
-python generate_muddymix_eval_degraded_audio.py \
-    --muddymix_root <path_to_muddymix_data> \
-    --bg_noise_root <path_to_wham_data> \
-    --degrader-config-json metadata/degrader_config.json
+python -m degradedmix.generate_muddymix_eval_degraded_audio \
+    --muddymix-root <path_to_muddymix_data> \
+    --bg-noise-root <path_to_wham_data> \
+    --degrader-config-json degradedmix/metadata/degrader_config.json
+```
+
+Alternatively, after installing the package (via `pip install -e .`):
+
+```bash
+python -m degradedmix.generate_muddymix_eval_degraded_audio \
+    --muddymix-root <path_to_muddymix_data> \
+    --bg-noise-root <path_to_wham_data> \
+    --degrader-config-json <path_to>/degrader_config.json
 ```
 
 Note that you could also use `AudioDegrader` as a data transformation in your own PyTorch dataset, and generate degradations on-the-fly.
